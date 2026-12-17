@@ -8,7 +8,7 @@ import {
   type StudentChatContext,
   type GlobalPathInput,
 } from "../services/ai.service.js";
-import { sendAssistanceEmail } from "../services/email.service.js";
+import { sendGlobalPathPreviewEmail } from "../services/email.service.js";
 
 export const evaluateProfile = async (req: Request, res: Response) => {
   try {
@@ -151,29 +151,11 @@ export const sendGlobalPathEmail = async (req: Request, res: Response) => {
         .json({ success: false, message: "Please enter a valid email address" });
     }
 
-    const messageBody = Object.entries(body.preview ?? {})
-      .map(([key, value]) => `${key}: ${value}`)
-      .join("\n");
-
-    const data: any = {
-      type: "Student Support",
-      fullName: "Student",
-      email: body.email.trim(),
-      subject: "GlobalPath discovery preview",
-      message: `Your GlobalPath discovery preview details:\n\n${messageBody}`,
-    };
-
-    if (body.filters?.destination) {
-      data.preferredLocation = String(body.filters.destination);
-    }
-    if (body.filters?.education) {
-      data.category = String(body.filters.education);
-    }
-    if (body.filters?.field) {
-      data.course = String(body.filters.field);
-    }
-
-    await sendAssistanceEmail(data);
+    await sendGlobalPathPreviewEmail(
+      body.email.trim(),
+      body.preview ?? {},
+      body.filters ?? {},
+    );
 
     return res.status(200).json({ success: true, message: "Preview sent successfully" });
   } catch (error) {
