@@ -136,6 +136,7 @@ export const sendGlobalPathEmail = async (req: Request, res: Response) => {
       email?: string;
       filters?: Record<string, unknown>;
       preview?: Record<string, unknown>;
+      currentUrl?: string;
     };
 
     if (!body.email?.trim()) {
@@ -155,6 +156,7 @@ export const sendGlobalPathEmail = async (req: Request, res: Response) => {
       body.email.trim(),
       body.preview ?? {},
       body.filters ?? {},
+      body.currentUrl,
     );
 
     return res.status(200).json({ success: true, message: "Preview sent successfully" });

@@ -322,12 +322,13 @@ export const GlobalPathModal: React.FC<GlobalPathModalProps> = ({
                   try {
                     const API_BASE_URL =
                       import.meta.env.VITE_API_URL || "http://localhost:3000";
+                    const currentUrl = window.location.href;
                     const response = await fetch(
                       `${API_BASE_URL}/api/globalpath/send-email`,
                       {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ email: emailInput, filters, preview }),
+                        body: JSON.stringify({ email: emailInput, filters, preview, currentUrl }),
                       },
                     );
 

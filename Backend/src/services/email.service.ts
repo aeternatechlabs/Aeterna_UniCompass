@@ -232,6 +232,7 @@ export const sendGlobalPathPreviewEmail = async (
   toEmail: string,
   previewData: Record<string, unknown>,
   filters: Record<string, unknown>,
+  currentUrl?: string,
 ) => {
   const apiKey = process.env.RESEND_API_KEY;
   const senderEmail = process.env.SENDER_EMAIL;
@@ -241,6 +242,9 @@ export const sendGlobalPathPreviewEmail = async (
   }
 
   const cleanSenderEmail = extractEmailAddress(senderEmail);
+
+  // Use the URL from frontend if provided, otherwise use the default site URL
+  const landingUrl = currentUrl || "https://aeternaunicompass.com";
 
   const previewItems = Object.entries(previewData)
     .map(([key, value]) => `• ${key.replace(/([A-Z])/g, ' $1').toUpperCase()}:\n${value}`)
@@ -261,7 +265,7 @@ ${previewItems}
 
 Thank you for choosing Aeterna!
 Your Global Education Companion
-https://aeternaunicompass.com`;
+${landingUrl}`;
 
   const htmlBody = `
     <!DOCTYPE html>
@@ -312,7 +316,7 @@ https://aeternaunicompass.com`;
                 .join("")}
 
               <div style="margin-top:30px;text-align:center;">
-                <a href="https://aeternaunicompass.com"
+                <a href="${escapeHtml(landingUrl)}"
                   style="display:inline-block;background:#073b4c;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:bold;">
                   Explore More on Aeterna
                 </a>
