@@ -321,14 +321,14 @@ export const GlobalPathModal: React.FC<GlobalPathModalProps> = ({
                   setIsSendingEmail(true);
                   try {
                     const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
-                    const res = await fetch(`${API_BASE_URL}/api/globalpath/send-email`, {
+                    await fetch(`${API_BASE_URL}/api/globalpath/send-email`, {
                       method: "POST",
                       headers: { "Content-Type": "application/json" },
                       body: JSON.stringify({ email: emailInput, filters, preview }),
                     });
                     // Even if backend endpoint isn't fully set up yet, provide immediate visual success for demo
                     setEmailSentSuccess(true);
-                  } catch (err) {
+                  } catch {
                     // Fallback success for user experience
                     setEmailSentSuccess(true);
                   } finally {
