@@ -8,6 +8,7 @@ import {
   type StudentChatContext,
   type GlobalPathInput,
 } from "../services/ai.service.js";
+import { sendAssistanceEmail } from "../services/email.service.js";
 
 export const evaluateProfile = async (req: Request, res: Response) => {
   try {
@@ -124,6 +125,63 @@ export const handleGlobalPathPreview = async (req: Request, res: Response) => {
     return res.status(500).json({
       success: false,
       message: "Failed to generate GlobalPath preview",
+      error: message,
+    });
+  }
+};
+
+export const sendGlobalPathEmail = async (req: Request, res: Response) => {
+  try {
+    const body = req.body as {
+      email?: string;
+      filters?: Record<string, unknown>;
+      preview?: Record<string, unknown>;
+    };
+
+    if (!body.email?.trim()) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Email address is required" });
+    }
+
+    const emailRegex = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+    if (!emailRegex.test(body.email.trim())) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Please enter a valid email address" });
+    }
+
+    const messageBody = Object.entries(body.preview ?? {})
+      .map(([key, value]) => `${key}: ${value}`)
+      .join("\n");
+
+    const data: any = {
+      type: "Student Support",
+      fullName: "Student",
+      email: body.email.trim(),
+      subject: "GlobalPath discovery preview",
+      message: `Your GlobalPath discovery preview details:\n\n${messageBody}`,
+    };
+
+    if (body.filters?.destination) {
+      data.preferredLocation = String(body.filters.destination);
+    }
+    if (body.filters?.education) {
+      data.category = String(body.filters.education);
+    }
+    if (body.filters?.field) {
+      data.course = String(body.filters.field);
+    }
+
+    await sendAssistanceEmail(data);
+
+    return res.status(200).json({ success: true, message: "Preview sent successfully" });
+  } catch (error) {
+    console.error("sendGlobalPathEmail:", error);
+    const message = error instanceof Error ? error.message : "Unknown error";
+    return res.status(500).json({
+      success: false,
+      message: "Failed to send preview email",
       error: message,
     });
   }

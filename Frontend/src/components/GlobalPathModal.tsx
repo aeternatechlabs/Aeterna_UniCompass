@@ -320,17 +320,33 @@ export const GlobalPathModal: React.FC<GlobalPathModalProps> = ({
                   setEmailError("");
                   setIsSendingEmail(true);
                   try {
-                    const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
-                    await fetch(`${API_BASE_URL}/api/globalpath/send-email`, {
-                      method: "POST",
-                      headers: { "Content-Type": "application/json" },
-                      body: JSON.stringify({ email: emailInput, filters, preview }),
-                    });
-                    // Even if backend endpoint isn't fully set up yet, provide immediate visual success for demo
+                    const API_BASE_URL =
+                      import.meta.env.VITE_API_URL || "http://localhost:3000";
+                    const response = await fetch(
+                      `${API_BASE_URL}/api/globalpath/send-email`,
+                      {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ email: emailInput, filters, preview }),
+                      },
+                    );
+
+                    if (!response.ok) {
+                      const result = await response.json().catch(() => null);
+                      throw new Error(
+                        result?.message || "Failed to send preview email"
+                      );
+                    }
+
                     setEmailSentSuccess(true);
-                  } catch {
-                    // Fallback success for user experience
-                    setEmailSentSuccess(true);
+                  } catch (err) {
+                    console.error("Send email error:", err);
+                    setEmailError(
+                      err instanceof Error
+                        ? err.message
+                        : "Failed to send preview email"
+                    );
+                    setIsSendingEmail(false);
                   } finally {
                     setIsSendingEmail(false);
                   }
