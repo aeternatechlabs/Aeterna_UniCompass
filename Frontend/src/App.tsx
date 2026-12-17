@@ -16,6 +16,7 @@ import { GlobalPathModal } from "./components/GlobalPathModal";
 import { SmartMatchModal } from "./components/SmartMatchModel";
 import { AiChatWidget } from "./components/AiChatWidget";
 import { CookieConsent } from "./components/CookieConsent";
+import { PricingSection } from "./components/PricingSection";
 
 import RequestCounselling from "./pages/RequestCounselling";
 import SpeakWithAdvisor from "./pages/SpeakWithAdvisor";
@@ -211,6 +212,8 @@ const App = () => {
             />
 
             <FourSteps theme={theme} />
+
+            <PricingSection theme={theme} />
 
             <CtaBanner
               theme={theme}

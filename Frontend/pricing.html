@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniCompass Pricing Clarity</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="claude:search" content="Visual pricing breakdown for UniCompass education platform showing 3 payment tiers with search limits, AI feature access, and value propositions">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #0a0a0a;
+      --accent: #dc551d;
+      --accent-dark: #b34017;
+      --card-bg: #f8f9fa;
+      --card-border: #e5e7eb;
+      --premium-bg: #00303f;
+      --premium-accent: #dcae1d;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111827;
+        --fg: #f3f4f6;
+        --card-bg: #1f2937;
+        --card-border: #374151;
+        --premium-bg: #020617;
+      }
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      margin: 0;
+      padding: 2rem;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    .page-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+      color: var(--fg);
+    }
+
+    .page-subtitle {
+      color: #6b7280;
+      font-size: 1.125rem;
+      margin: 0;
+    }
+
+    .pricing-overview {
+      margin-bottom: 3rem;
+    }
+
+    .overview-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0 0 1.5rem 0;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tier-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .tier-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .tier-card.popular {
+      border-color: var(--accent);
+      position: relative;
+    }
+
+    .tier-card.popular::before {
+      content: "MOST POPULAR";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: white;
+      padding: 4px 16px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 20px;
+    }
+
+    .tier-card.premium {
+      background: var(--premium-bg);
+      color: white;
+      border-color: var(--premium-accent);
+    }
+
+    .tier-card.premium * {
+      color: white;
+    }
+
+    .tier-card.premium .feature-item {
+      color: #e5e7eb;
+    }
+
+    .tier-card premium .feature-item::before {
+      color: var(--premium-accent);
+    }
+
+    .tier-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .tier-price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem 0;
+    }
+
+    .tier-price small {
+      font-size: 1rem;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    .tier-description {
+      color: #6b7280;
+      font-size: 0.875rem;
+      margin: 0 0 1.5rem 0;
+      line-height: 1.5;
+    }
+
+    .features-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem 0;
+      flex-grow: 1;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .feature-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .feature-item::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: bold;
+      margin-right: 10px;
+      margin-top: 0.1rem;
+      flex-shrink: 0;
+    }
+
+    .feature-item.locked::before {
+      content: "✗";
+      color: #6b7280;
+      font-weight: bold;
+      margin-right: 10px;
+      margin-top: 0.1rem;
+      flex-shrink: 0;
+    }
+
+    .feature-text {
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+
+    .cta-button {
+      padding: 0.875rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 0.875rem;
+    }
+
+    .tier-card.free .cta-button {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .tier-card.pro .cta-button {
+      background: var(--accent);
+      color: white;
+    }
+
+    .tier-card.premium .cta-button {
+      background: var(--premium-accent);
+      color: #111827;
+    }
+
+    .cta-button:hover {
+      opacity: 0.9;
+    }
+
+    .search-limits-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .limits-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin: 0 0 1.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .limits-title::after {
+      content: "";
+      flex-grow: 1;
+      height: 2px;
+      background: var(--card-border);
+    }
+
+    .limits-title::before {
+      content: "";
+      flex-grow: 1;
+      height: 2px;
+      background: var(--card-border);
+    }
+
+    .limits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .limit-item {
+      text-align: center;
+      padding: 1rem;
+      background: white;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+    }
+
+    .limit-card.premium .limit-item {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .limit-number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 0.25rem 0;
+    }
+
+    .limit-label {
+      font-size: 0.875rem;
+      color: #6b7280;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .limit-card.premium .limit-number,
+    .limit-card.premium .limit-label {
+      color: white;
+    }
+
+    .comparison-table {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+    }
+
+    .table-header {
+      display: grid;
+      grid-template-columns: 150px 1fr 1fr 1fr;
+      background: #f3f4f6;
+      font-weight: 600;
+      font-family: var(--font-display);
+    }
+
+    .table-header,
+    .table-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 1fr 1fr;
+    }
+
+    .table-header div,
+    .table-row div {
+      padding: 1rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .table-header div:first-child {
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .table-row:last-of-type div {
+      border-bottom: none;
+    }
+
+    .table-row {
+      background: white;
+      font-size: 0.875rem;
+    }
+
+    .table-header {
+      color: #374151;
+    }
+
+    .table-row div:first-child {
+      font-weight: 500;
+      background: #f9fafb;
+    }
+
+    .check-icon {
+      color: var(--success);
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .cross-icon {
+      color: #6b7280;
+      margin-right: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .tier-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-header .page-title {
+        font-size: 2rem;
+      }
+
+      .limits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 400px) {
+      body {
+        padding: 1rem;
+      }
+
+      .tier-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-content">
+    <header class="page-header">
+      <h1 class="page-title">UniCompass Pricing</h1>
+      <p class="page-subtitle">Choose your pathway to global education</p>
+    </header>
+
+    <section class="pricing-overview">
+      <h2 class="overview-title">All Plans Include</h2>
+      <div class="tier-grid">
+        <div class="tier-card free popular">
+          <h3 class="tier-name">Free</h3>
+          <p class="tier-description">Explore and discover your study options</p>
+          <ul class="features-list">
+            <li class="feature-item"><span class="feature-text">5 Pathway Searches / day</span></li>
+            <li class="feature-item"><span class="feature-text">3 AI Smart Match evaluations</span></li>
+            <li class="feature-item"><span class="feature-text">Basic country info & costs</span></li>
+            <li class="feature-item"><span class="feature-text">Price: $0 / month</span></li>
+          </ul>
+          <button class="cta-button">Get Started Free</button>
+        </div>
+
+        <div class="tier-card pro">
+          <h3 class="tier-name">Pro</h3>
+          <p class="tier-description">Unlimited exploration with AI insights</p>
+          <ul class="features-list">
+            <li class="feature-item"><span class="feature-text">Unlimited Pathway Searches</span></li>
+            <li class="feature-item"><span class="feature-text">30 AI Smart Match evaluations / month</span></li>
+            <li class="feature-item"><span class="feature-text">Full cost comparison + FX rates</span></li>
+            <li class="feature-item"><span class="feature-text">Chat assistant (150 queries/day)</span></li>
+            <li class="feature-item"><span class="feature-text">Priority support</span></li>
+            <li class="feature-item"><span class="feature-text">Price: $9 / month</span></li>
+          </ul>
+          <button class="cta-button">Upgrade to Pro</button>
+        </div>
+
+        <div class="tier-card premium">
+          <h3 class="tier-name">Premium</h3>
+          <p class="tier-description">Full guidance + human expertise</p>
+          <ul class="features-list">
+            <li class="feature-item premium"><span class="feature-text">Unlimited Pathway Searches</span></li>
+            <li class="feature-item premium"><span class="feature-text">Unlimited AI Smart Matches</span></li>
+            <li class="feature-item premium"><span class="feature-text">1 Free 1-on-1 Advisor Session</span></li>
+            <li class="feature-item premium"><span class="feature-text">Export PDF reports</span></li>
+            <li class="feature-item premium"><span class="feature-text">Application season pass</span></li>
+            <li class="feature-item premium"><span class="feature-text">Price: $49 (one-time)</span></li>
+          </ul>
+          <button class="cta-button">Get Premium</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-limits-section comparison-table">
+      <div class="table-header">
+        <div>Feature</div>
+        <div>Free</div>
+        <div>Pro ($9/mo)</div>
+        <div>Premium ($49)</div>
+      </div>
+      <div class="table-row">
+        <div>Pathway Searches</div>
+        <div>5 / day</div>
+        <div>Unlimited</div>
+        <div>Unlimited</div>
+      </div>
+      <div class="table-row">
+        <div>AI Smart Match</div>
+        <div>3 total</div>
+        <div>30 / month</div>
+        <div>Unlimited</div>
+      </div>
+      <div class="table-row">
+        <div>AI Chat Assistant</div>
+        <div>10 / day</div>
+        <div>150 / day</div>
+        <div>Unlimited</div>
+      </div>
+      <div class="table-row">
+        <div>Human Advisor Session</div>
+        <div>Paid extra</div>
+        <div>10% discount</div>
+        <div>1 Free included</div>
+      </div>
+      <div class="table-row">
+        <div>Cost Comparison</div>
+        <div>Top 3 countries</div>
+        <div>Full comparison</div>
+        <div>Full + Export PDF</div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="overview-title">How It Works</h2>
+      <p style="color: #6b7280; margin: 0 0 1.5rem 0; font-size: 1rem; line-height: 1.6;">
+        Your pathway search limits reset daily (monthly for Pro). When you reach your limit, simply upgrade to continue exploring. The AI Smart Match evaluates your profile against university entry requirements to show personalized pathways.
+      </p>
+
+      <div class="limits-grid">
+        <div class="limit-item premium">
+          <div class="limit-number">5</div>
+          <div class="limit-label">Daily Searches (Free)</div>
+        </div>
+        <div class="limit-item premium">
+          <div class="limit-number">30</div>
+          <div class="limit-label">AI Matches / Month (Pro)</div>
+        </div>
+        <div class="limit-item premium">
+          <div class="limit-number">∞</div>
+          <div class="limit-label">Unlimited (Premium)</div>
+        </div>
+        <div class="limit-item premium">
+          <div class="limit-number">1</div>
+          <div class="limit-label">Free Advisor Session (Premium)</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -130,6 +130,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               Summer Schools
             </button>
+            <button
+              onClick={() => onScrollToSection("pricing")}
+              className="hover:text-[#DCAE1D] transition-colors cursor-pointer"
+            >
+              Pricing
+            </button>
           </div>
 
           {/* Right Actions: Theme Switcher & Find My Course Button */}
@@ -257,6 +263,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                 Find My Course
               </button>
             </div>
+            <button
+              onClick={() => {
+                onScrollToSection("pricing");
+                setMobileMenuOpen(false);
+              }}
+              className="text-left py-1 hover:text-[#DCAE1D]"
+            >
+              Pricing
+            </button>
           </div>
         )}
       </nav>
