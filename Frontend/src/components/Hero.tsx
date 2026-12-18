@@ -1,5 +1,9 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import heroImg from "../assets/Hero.webp";
+import hero1Img from "../assets/hero1.jpg";
+import hero2Img from "../assets/hero2.jpg";
+import hero3Img from "../assets/hero3.jpg";
+import hero4Img from "../assets/hero4.jpg";
 import type { ThemeMode } from "../types";
 import { motion } from "framer-motion";
 
@@ -9,28 +13,56 @@ interface HeroProps {
   onSeeHowItWorksClick: () => void;
 }
 
+// Images for the smooth infinite scroller - maintaining color grading from original hero
+// hero1.jpg is the styled Hero.webp (color graded with contrast-125 filter)
+// hero2.jpg, hero3.jpg are additional background images for variety
+const heroImages = [heroImg, hero1Img, hero2Img, hero3Img, hero4Img];
+
 export const Hero: React.FC<HeroProps> = ({
   theme,
   onDiscoverClick,
   onSeeHowItWorksClick,
 }) => {
   const isLight = theme === "light";
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Autoplay smoother than traditional infinite scroller - transitions every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section className="relative w-full bg-[#00303F] text-white pt-15 pb-28 sm:pb-32 overflow-hidden font-sans">
-      {/* Background architectural image: exact provided asset */}
+      {/* Background images with smooth fade/slide transitions */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        <motion.img
-          key={theme}
-          initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          src={heroImg}
-          alt="Majestic Historic University Campus"
-          className="w-full h-full object-cover object-center filter contrast-125"
-        />
-        {/* Soft gradient overlay at the bottom/edges only so text remains readable */}
-        <div className="absolute inset-0 bg-linear-to-t from-[#00303F] via-[#00303F]/40 to-transparent"></div>
+        {heroImages.map((img, index) => (
+          <motion.div
+            key={`bg-${index}`}
+            className="absolute inset-0"
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{
+              opacity: index === currentSlide ? 1 : 0,
+              scale: index === currentSlide ? 1 : 1.1,
+              zIndex: index === currentSlide ? 1 : 0
+            }}
+            transition={{
+              duration: 1.5,
+              ease: "easeOut"
+            }}
+          >
+            <img
+              src={img}
+              alt={`Background image ${index + 1} - Majestic Historic University Campus`}
+              className="w-full h-full object-cover object-center filter contrast-125"
+            />
+            {/* Soft gradient overlay at the bottom/edges only so text remains readable */}
+            <div className="absolute inset-0 bg-linear-to-t from-[#00303F] via-[#00303F]/40 to-transparent"></div>
+          </motion.div>
+        ))}
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
