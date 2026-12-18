@@ -4,6 +4,10 @@ import hero1Img from "../assets/hero1.jpg";
 import hero2Img from "../assets/hero2.jpg";
 import hero3Img from "../assets/hero3.jpg";
 import hero4Img from "../assets/hero4.jpg";
+import europe1Img from "../assets/europe1.jpg";
+import medicine1Img from "../assets/medicine1.jpg";
+import ukDesk1Img from "../assets/uk-desk1.jpg";
+import ukFlag1Img from "../assets/uk-flag1.jpg";
 import type { ThemeMode } from "../types";
 import { motion } from "framer-motion";
 
@@ -15,8 +19,11 @@ interface HeroProps {
 
 // Images for the smooth infinite scroller - maintaining color grading from original hero
 // hero1.jpg is the styled Hero.webp (color graded with contrast-125 filter)
-// hero2.jpg, hero3.jpg are additional background images for variety
-const heroImages = [heroImg, hero1Img, hero2Img, hero3Img, hero4Img];
+// hero2.jpg, hero3.jpg, hero4.jpg are additional background images for variety
+const heroImages = [
+  heroImg, hero1Img, hero2Img, hero3Img, hero4Img,
+  europe1Img, medicine1Img, ukDesk1Img, ukFlag1Img
+];
 
 export const Hero: React.FC<HeroProps> = ({
   theme,
